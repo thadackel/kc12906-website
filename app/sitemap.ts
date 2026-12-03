@@ -17,6 +17,7 @@ const staticRoutes = [
   "/get-involved",
   "/leadership",
   "/membership",
+  "/membership/adoration-schedule",
   "/programs",
   "/resources",
 ];
