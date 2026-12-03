@@ -124,40 +124,15 @@ export default function Header() {
           </div>
         </details>
 
-        {navItems.slice(3).map((item) =>
-          item.href === "/membership" ? (
-            <details key={item.href} className="group relative">
-              <summary className="cursor-pointer list-none transition hover:text-yellow-400 [&::-webkit-details-marker]:hidden">
-                <span className="inline-flex items-center gap-1">
-                  Membership
-                  <span aria-hidden="true" className="text-sm transition group-open:rotate-180">▼</span>
-                </span>
-              </summary>
-              <div className="absolute left-1/2 z-50 mt-3 w-64 -translate-x-1/2 rounded-2xl border border-blue-800 bg-white p-3 text-base text-blue-950 shadow-2xl">
-                <Link
-                  href="/membership"
-                  className="block rounded-xl bg-blue-950 px-4 py-3 font-black text-white transition hover:bg-blue-900"
-                >
-                  Membership Overview
-                </Link>
-                <Link
-                  href="/membership/adoration-schedule"
-                  className="mt-2 block rounded-lg px-4 py-2.5 font-bold transition hover:bg-yellow-100 hover:text-blue-900"
-                >
-                  Adoration Schedule
-                </Link>
-              </div>
-            </details>
-          ) : (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="transition hover:text-yellow-400"
-            >
-              {item.label}
-            </Link>
-          ),
-        )}
+        {navItems.slice(3).map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className="transition hover:text-yellow-400"
+          >
+            {item.label}
+          </Link>
+        ))}
 
         <Link
           href={facebookUrl}

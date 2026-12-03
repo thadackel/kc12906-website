@@ -17,9 +17,9 @@ const staticRoutes = [
   "/get-involved",
   "/leadership",
   "/membership",
-  "/membership/adoration-schedule",
   "/programs",
   "/resources",
+  "/resources/adoration-schedule",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

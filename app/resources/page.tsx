@@ -32,6 +32,12 @@ const resources = [
     href: duesUrl,
     linkText: "Pay Your Dues",
   },
+  {
+    title: "Adoration Schedule",
+    text: "View the 2027 Eucharistic Adoration schedule for Council 12906.",
+    href: "/resources/adoration-schedule",
+    linkText: "View Adoration Schedule",
+  },
 ];
 
 export default function Page() {
