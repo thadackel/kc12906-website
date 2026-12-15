@@ -1,3 +1,4 @@
+import ChristmasInvitation from "@/components/ChristmasInvitation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionTitle from "@/components/SectionTitle";
@@ -75,6 +76,8 @@ export default function Home() {
           <img src="/images/home/altar-banner.jpg?v=6" alt="Decorative altar artwork at St. Peter Parish" className="block h-full w-full object-cover object-center" />
           <div aria-hidden="true" className="absolute inset-0 bg-blue-950/10" />
         </section>
+
+        <ChristmasInvitation joinUrl={joinUrl} />
 
         <section className="mx-auto max-w-7xl px-6 py-20">
           <SectionTitle eyebrow="Faith in Action" title="Charity, unity, fraternity, and patriotism" subtitle="Council 12906 brings Catholic men together to support parish life, serve neighbors in need, strengthen families, and build lasting fellowship." />
