@@ -1,3 +1,4 @@
+import MemberGallery from "./MemberGallery";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import SectionTitle from "@/components/SectionTitle";
@@ -101,6 +102,7 @@ export default function GalleryPage() {
           subtitle="Photos from our council events, charitable work, parish service, and fellowship."
         />
 
+        {process.env.GALLERY_ADMIN_PASSWORD && <MemberGallery />}
         <div className="mt-14 space-y-16">
           {albums.map((album) => (
             <section key={album.title}>
