@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import sharp from "sharp";
 
 const derive = promisify(scrypt);
-const adminEmail = "koc12906@gmail.com";
+const adminEmail = "12906koc@gmail.com";
 const session = "gallery_session";
 const headers = { "Cache-Control": "private, no-store" };
 const reply = (body: object, status = 200) =>
@@ -72,7 +72,7 @@ async function handle(req: Request) {
     id: "admin",
     email: adminEmail,
     approved: true,
-    version: sign(password),
+    version: sign(adminEmail + ":" + password),
   };
   const lookup = (id: string) =>
     id === "admin" ? admin : members.find((m) => m.id === id);
@@ -121,7 +121,7 @@ async function handle(req: Request) {
       } else if (!account || !equal(account.hash, hash))
         return fail("Check your sign-in details.", 401);
     }
-    const identity = account ?? admin;
+    const identity = email === adminEmail ? admin : account!;
     const expiry = Date.now() + 28800000;
     const body = identity.id + "." + expiry;
     jar.set(session, body + "." + sign(body + "." + identity.version), {

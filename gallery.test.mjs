@@ -67,7 +67,7 @@ test("Vercel gallery registration, visibility and revocation", async () => {
     ).status;
   }
   const admin = {
-    email: "Koc12906@gmail.com",
+    email: "12906koc@gmail.com",
     password: "test-admin-password",
   };
   const member = {
@@ -77,9 +77,11 @@ test("Vercel gallery registration, visibility and revocation", async () => {
   assert.equal(await post("register", admin), 401);
   assert.equal(await post("register", member), 200);
   const pending = cookie;
+  assert.equal(await post("login", { ...admin, email: "koc12906@gmail.com" }), 401);
   assert.equal(await post("upload"), 403);
   assert.equal(await post("login", admin), 200);
   const root = cookie;
+  assert.equal((await read()).admin, true);
   const { id } = (await read()).members[0];
   assert.equal(await post("approve", { id }), 200);
   cookie = pending;
